@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, Admin</h2>
+
+        <h3>All Complaints</h3>
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Reply</th>
+                <th>Action</th>
+            </tr>
+            {% for complaint in complaints_list %}
+            <tr>
+                <td>{{ complaint.id }}</td>
+                <td>{{ complaint.subject }}</td>
+                <td>{{ complaint.description }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>{{ complaint.reply }}</td>
+                <td>
+                    <form action="{{ url_for('update_complaint', complaint_id=complaint.id) }}" method="POST">
+                        <select name="status">
+                            <option value="Pending" {% if complaint.status=='Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Resolved" {% if complaint.status=='Resolved' %}selected{% endif %}>Resolved</option>
+                        </select><br>
+                        <input type="text" name="reply" placeholder="Reply" value="{{ complaint.reply }}"><br>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

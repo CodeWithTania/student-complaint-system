@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, Student</h2>
+
+        <h3>Your Complaints</h3>
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Reply</th>
+            </tr>
+            {% for complaint in complaints_list %}
+            <tr>
+                <td>{{ complaint.id }}</td>
+                <td>{{ complaint.subject }}</td>
+                <td>{{ complaint.status }}</td>
+                <td>{{ complaint.reply }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Submit New Complaint</h3>
+        <form action="{{ url_for('submit_complaint') }}" method="POST">
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="description" placeholder="Description" required></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+</body>
+</html>
